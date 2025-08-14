@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+    
+    <!-- Root document -->
+    <xs:element name="document">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="adhyaya" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="adhyaya-heading" type="xs:string" minOccurs="0"/>
+                            <xs:element name="pada" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="adhikarana" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    
+                                                    <!-- Introduction first -->
+                                                    <xs:element name="introduction" minOccurs="0" maxOccurs="unbounded">
+                                                        <xs:complexType mixed="true">
+                                                            <xs:sequence>
+                                                                <xs:element name="em" minOccurs="0" maxOccurs="unbounded">
+                                                                    <xs:complexType>
+                                                                        <xs:attribute name="type" type="xs:string" use="optional"/>
+                                                                    </xs:complexType>
+                                                                </xs:element>
+                                                            </xs:sequence>
+                                                            <xs:attribute name="id" type="xs:string" use="required"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    
+                                                    <!-- Sutra comes immediately after introduction -->
+                                                    <xs:element name="sutra" minOccurs="0">
+                                                        <xs:complexType mixed="true">
+                                                            <xs:attribute name="id" type="xs:string" use="required"/>
+                                                            <xs:attribute name="name" type="xs:string" use="optional"/>
+                                                            <xs:attribute name="type" type="xs:string" use="optional"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    
+                                                    <!-- Bhashya Collection -->
+                                                    <xs:element name="bhashya-collection" minOccurs="0" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="bhashya" maxOccurs="unbounded">
+                                                                    <xs:complexType mixed="true">
+                                                                        <xs:sequence>
+                                                                            <xs:element name="em" minOccurs="0" maxOccurs="unbounded">
+                                                                                <xs:complexType>
+                                                                                    <xs:attribute name="type" type="xs:string" use="optional"/>
+                                                                                </xs:complexType>
+                                                                            </xs:element>
+                                                                        </xs:sequence>
+                                                                        <xs:attribute name="id" type="xs:string" use="required"/>
+                                                                    </xs:complexType>
+                                                                </xs:element>
+                                                            </xs:sequence>
+                                                            <xs:attribute name="id" type="xs:string" use="required"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    
+                                                </xs:sequence>
+                                                
+                                                <!-- Attributes for adhikarana -->
+                                                <xs:attribute name="id" type="xs:string" use="required"/>
+                                                <xs:attribute name="name" type="xs:string" use="optional"/>
+                                                <xs:attribute name="type" type="xs:string" use="optional"/>
+                                                
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                    
+                                    <!-- Attributes for pada -->
+                                    <xs:attribute name="id" type="xs:string" use="required"/>
+                                    <xs:attribute name="name" type="xs:string" use="optional"/>
+                                    <xs:attribute name="type" type="xs:string" use="optional"/>
+                                    
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        
+                        <!-- Attributes for adhyaya -->
+                        <xs:attribute name="id" type="xs:string" use="required"/>
+                        <xs:attribute name="name" type="xs:string" use="optional"/>
+                        <xs:attribute name="type" type="xs:string" use="optional"/>
+                        
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            
+            <!-- Attributes for document -->
+            <xs:attribute name="id" type="xs:string" use="required"/>
+            <xs:attribute name="name" type="xs:string" use="optional"/>
+            <xs:attribute name="title" type="xs:string" use="optional"/>
+            <xs:attribute name="type" type="xs:string" use="optional"/>
+            
+        </xs:complexType>
+    </xs:element>
+    
+</xs:schema>

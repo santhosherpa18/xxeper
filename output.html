@@ -1,0 +1,58 @@
+<!DOCTYPE HTML>
+<html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <title>Brahma Sutra Bhashya</title>
+      <link rel="stylesheet" type="text/css" href="./style.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script></head>
+   <body>
+      <main>
+         <h1 class="site-title">सूत्रप्रस्थानम्</h1>
+         <div id="BSB_A01">
+            <h2 class="adhyaya-title">प्रथमोऽध्यायः - समन्वयाध्यायः</h2>
+            <div id="BSB_A01_PD01">
+               <div class="introduction" id="BSB_A01_PD01_I01">
+                  <p> नारायणं गुणैः सर्वैरुदीर्णं
+                     दोषवर्जितम्<br> ज्ञेयं गम्यं गुरूंश्चापि नत्वा सूत्रार्थ उच्यते ॥
+                     </p><button onclick="downloadSection(this.parentNode.id)">Download PDF</button></div>
+               <div class="introduction" id="BSB_A01_PD01_AD01_01">
+                  <p> द्वापरे सर्वत्र ज्ञान आकुलीभूते
+                     तन्निर्णयाय ब्रह्मरुद्रेन्द्रादिभिरर्थितो भगवान् नारायणो
+                     व्यासत्वेनावततार। अथेष्टानिष्टप्राप्तिपरिहारेच्छूनां तद्योगमविजानतां
+                     तज्ज्ञापनार्थं वेदमुत्सन्नं व्यञ्जयंश्चतुर्धा व्यभजत्।
+                     चतुर्विंशतिधैकशतधा सहस्रधा द्वादशधा च। तदर्थनिर्णयाय ब्रह्मसूत्राणि
+                     चकार। तच्चोक्तं स्कान्दे – </p><button onclick="downloadSection(this.parentNode.id)">Download PDF</button></div>
+               <div class="shloka" id="BSB_A01_PD01_gdt_23g_hgc">
+                  <p><span style="font-style:italic;"> चतुर्धा व्यभजत् तांश्च चतुर्विंशतिधा पुनः<br>
+                        चैकधा चैव तथैव च सहस्रधा ॥ </span></p><button onclick="downloadSection(this.parentNode.id)">Download PDF</button></div>
+               <div class="shloka" id="BSB_A01_PD01_vrz_23g_hgc">
+                  <p><span style="font-style:italic;"> अवतीर्णो महायोगी सत्यवत्यां पराशरात्।<br> भगवान्
+                        वेदानुज्जहार हरिः स्वयम् ॥ </span></p><button onclick="downloadSection(this.parentNode.id)">Download PDF</button></div>
+               <div class="shloka" id="BSB_A01_PD01_AD01_03">
+                  <p><span style="font-style:italic;"> sample:ब्रह्मरुद्रादिदेवेषु मनुष्यपितृपक्षिषु।<br>
+                        ज्ञानं संस्थाप्य भगवान् क्रीडते पुरुषोत्तमः। ’इत्यादि। </span></p><button onclick="downloadSection(this.parentNode.id)">Download PDF</button></div>
+               <div class="sutra subtitle"> ॐ ॐअथातो
+                  ब्रह्मजिज्ञासा ॐ ॥ 01-01 ॥ </div>
+               <div class="bhashya"> ‘अथ’ शब्दो
+                  मङ्गलार्थोऽधिकारानन्तर्यार्थश्च। ‘अतः’ शब्दो हेत्वर्थः। <span style="font-style:italic;"></span></div><button onclick="downloadSection(this.parentNode.id)">Download PDF</button></div><button onclick="downloadSection(this.parentNode.id)">Download PDF</button></div>
+      </main><script>
+                    function downloadSection(sectionId) {
+                    const element = document.getElementById(sectionId);
+                    if (!element) {
+                    alert("Section not found!");
+                    return;
+                    }
+                    
+                    // Wait briefly to ensure fonts/images render before PDF creation
+                    setTimeout(() => {
+                    const opt = {
+                    margin: 0.5,
+                    filename: sectionId + '.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                    };
+                    html2pdf().set(opt).from(element).save();
+                    }, 500); // delay in ms — increase if needed
+                    }
+                </script></body>
+</html>

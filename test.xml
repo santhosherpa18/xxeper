@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="sample.xsl"?>
+<?xml-stylesheet type="text/css" href="style.css"?>
+<document id="BSB" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="sample.xsd"
+          name="सूत्रप्रस्थानम्" title="Brahma Sutra Bhashya" type="">
+   <adhyaya id="" name="" type=" ">
+        <adhyaya-heading></adhyaya-heading>
+        <pada id="" name="" type=""><adhikarana id=""  name="" type="" >
+                
+        </adhikarana></pada>
+   </adhyaya>
+</document>
